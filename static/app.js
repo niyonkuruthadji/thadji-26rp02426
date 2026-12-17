@@ -1,6 +1,11 @@
 const colors = ['#5b7cfa','#31b77a','#f5a623','#ef5da8','#7d63d9','#22b8cf','#a4b7cc','#db6b56'];
 let dataset = 'customers';
 
+const apiUrlInput = document.getElementById('apiUrl');
+const apiStatus = document.getElementById('apiStatus');
+const apiError = document.getElementById('apiError');
+if (apiUrlInput) apiUrlInput.value = localStorage.getItem('segmentationApiUrl') || '';
+
 function formatNumber(value) {
   if (value === null || value === undefined) return '—';
   return Number(value).toLocaleString(undefined, {maximumFractionDigits: 2});
@@ -8,13 +13,17 @@ function formatNumber(value) {
 
 async function run() {
   document.getElementById('loading').classList.remove('hidden');
+  apiError.classList.add('hidden');
   const k = document.getElementById('clusters').value;
   try {
-    const response = await fetch(`/api/run/${dataset}?k=${k}`);
+    const apiBase = apiUrlInput.value.trim().replace(/\/+$/, '');
+    const response = await fetch(`${apiBase}/api/run/${dataset}?k=${k}`);
+    if (!response.ok) throw new Error(`API returned HTTP ${response.status}`);
     const data = await response.json();
     render(data);
   } catch (error) {
-    alert('Could not run the segmentation model.');
+    apiError.textContent = `Could not reach the Python API. Enter the API URL from your Hugging Face Space and check that the Space is running. (${error.message})`;
+    apiError.classList.remove('hidden');
   } finally {
     document.getElementById('loading').classList.add('hidden');
   }
@@ -100,4 +109,13 @@ document.getElementById('runButton').addEventListener('click',run);
 document.getElementById('exportButton').addEventListener('click',()=>{
   window.print();
 });
+if (document.getElementById('saveApi')) {
+  document.getElementById('saveApi').addEventListener('click',()=>{
+    const value=apiUrlInput.value.trim().replace(/\/+$/, '');
+    apiUrlInput.value=value;
+    localStorage.setItem('segmentationApiUrl',value);
+    apiStatus.textContent=value ? `API URL saved: ${value}` : 'Using the current site as the API.';
+    run();
+  });
+}
 run();

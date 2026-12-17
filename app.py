@@ -10,6 +10,15 @@ from sklearn.decomposition import PCA
 
 app = Flask(__name__)
 
+
+@app.after_request
+def add_api_cors_headers(response):
+    if request.path.startswith("/api/"):
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Access-Control-Allow-Methods"] = "GET, OPTIONS"
+    return response
+
+
 CUSTOMER_FEATURES = [
     "Age", "MonthlyIncome_RWF", "VisitsPerMonth", "AvgBasket_RWF",
     "MoMoPayment_Percent", "Distance_km", "Membership_Months",
