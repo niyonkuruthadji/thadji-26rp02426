@@ -12,7 +12,7 @@
       <p class="eyebrow">UNSUPERVISED LEARNING LAB</p>
       <h1>Segmentation Studio</h1>
     </div>
-    <div class="status"><span></span> Python ML engine ready</div>
+    <div class="status"><span></span> In-browser model ready</div>
   </header>
 
   <main>
@@ -33,13 +33,6 @@
       </div>
       <button id="runButton" class="run-button">Run segmentation <span>→</span></button>
 
-      <div class="api-connection">
-        <label for="apiUrl">Python API URL</label>
-        <input id="apiUrl" type="url" placeholder="https://your-space.hf.space">
-        <button id="saveApi">Connect API</button>
-        <small id="apiStatus">For Netlify, enter your Hugging Face Space URL.</small>
-      </div>
-
       <div class="method">
         <p>METHOD</p>
         <strong>K-Means</strong>
@@ -49,7 +42,7 @@
 
     <section class="content">
       <div id="loading" class="loading hidden">Running the model…</div>
-      <div id="apiError" class="api-error hidden"></div>
+      <div id="loadError" class="app-error hidden"></div>
       <div class="title-row">
         <div>
           <p id="datasetName" class="dataset-name">ISOKO SUPERMARKET</p>
