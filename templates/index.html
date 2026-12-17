@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rwanda Segmentation Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">UNSUPERVISED LEARNING LAB</p>
+      <h1>Segmentation Studio</h1>
+    </div>
+    <div class="status"><span></span> Python ML engine ready</div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <p class="sidebar-label">DATASETS</p>
+      <button class="dataset active" data-dataset="customers">
+        <span class="dataset-icon">IS</span>
+        <span><strong>Isoko Customers</strong><small>305 records · 7 features</small></span>
+      </button>
+      <button class="dataset" data-dataset="farms">
+        <span class="dataset-icon green">RF</span>
+        <span><strong>Rwanda Farms</strong><small>254 records · 7 features</small></span>
+      </button>
+
+      <div class="control">
+        <label for="clusters">Number of clusters <b id="kValue">4</b></label>
+        <input id="clusters" type="range" min="2" max="8" value="4">
+      </div>
+      <button id="runButton" class="run-button">Run segmentation <span>→</span></button>
+
+      <div class="method">
+        <p>METHOD</p>
+        <strong>K-Means</strong>
+        <small>with PCA & hierarchical comparison</small>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div id="loading" class="loading hidden">Running the model…</div>
+      <div class="title-row">
+        <div>
+          <p id="datasetName" class="dataset-name">ISOKO SUPERMARKET</p>
+          <h2 id="pageTitle">Customer Segmentation</h2>
+        </div>
+        <button id="exportButton" class="export-button">Export report</button>
+      </div>
+
+      <div class="metrics">
+        <article><p>Records analysed</p><strong id="rows">—</strong><small id="cleaning">Cleaning summary</small></article>
+        <article><p>Silhouette score</p><strong id="silhouette">—</strong><small>Separation quality</small></article>
+        <article><p>Davies–Bouldin</p><strong id="db">—</strong><small>Lower is better</small></article>
+        <article><p>K-Means vs Ward</p><strong id="ari">—</strong><small>Adjusted Rand Index</small></article>
+      </div>
+
+      <div class="grid">
+        <article class="panel chart-panel">
+          <div class="panel-head"><div><p>PCA VIEW</p><h3>Segment distribution</h3></div><span id="variance">— variance</span></div>
+          <div id="scatter" class="scatter"></div>
+        </article>
+
+        <article class="panel score-panel">
+          <div class="panel-head"><div><p>MODEL SELECTION</p><h3>Silhouette by k</h3></div></div>
+          <div id="scoreChart" class="score-chart"></div>
+        </article>
+      </div>
+
+      <article class="panel profiles">
+        <div class="panel-head"><div><p>BUSINESS PROFILE</p><h3>Segments & recommended action</h3></div></div>
+        <div id="profileCards" class="profile-cards"></div>
+      </article>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
